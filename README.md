@@ -569,3 +569,20 @@ l'impronta (`ETag`) di `index.html`, `app.js` e `style.css` con una richiesta
 più una volta ogni cinque minuti). Se è cambiata compare l'avviso. Senza rete
 il controllo tace. Cambiare `sw.js` continua a far comparire l'avviso, come
 prima.
+
+## Nuova interfaccia (ramo `ridisegno`)
+
+In `nuovo/` c'è l'interfaccia ridisegnata, pubblicata **accanto** a quella
+classica: `…/calcolo-rapido/nuovo/`. Le due versioni usano le stesse chiavi del
+`localStorage` e lo stesso formato, quindi vedono le stesse diete e si
+aggiornano a vicenda quando sono aperte in due schede.
+
+- `core/` è il motore di calcolo estratto da `app.js`: funzioni pure, senza
+  DOM né `localStorage` (ricerca, misure, voci e totali, fabbisogno,
+  sostituzioni, testo copiato, lettura difensiva, import). Le regole sono le
+  stesse della versione classica.
+- `test/core.test.js` contiene i 30 casi della specifica più alcuni controlli
+  di migrazione: `npm test` (Node 20 o più recente). `package.json` serve solo
+  a questo.
+- `nuovo/` usa i moduli ES di `core/`, lo stesso `foods.json`, lo stesso
+  `tema-init.js` e lo stesso service worker (`../sw.js`).

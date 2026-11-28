@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Calcolo rapido</title>
+  <meta name="description" content="Compone la giornata alimentare e ne calcola calorie e macronutrienti, senza accesso e senza connessione.">
+  <!-- Stessa politica della versione classica: tutto dalla stessa origine.
+       'unsafe-inline' su style-src serve alle larghezze delle barre e alle
+       tinte delle tessere, scritte nell'attributo style. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="theme-color" content="#f3f4f8">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Calcolo rapido">
+  <!-- Lo stesso file della versione classica: tema salvato applicato prima del
+       rendering, con la stessa chiave. -->
+  <script src="../tema-init.js"></script>
+  <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <!-- Avvisi fissi: salvataggio non riuscito, dati illeggibili, versione nuova. -->
+  <div id="avvisi" class="avvisi no-print"></div>
+
+  <header class="top no-print">
+    <div class="wrap">
+      <div class="bar">
+        <button type="button" class="who" id="whoBtn" aria-haspopup="menu" aria-expanded="false">
+          <span class="av" id="av"></span>
+          <span class="who-t"><span class="n" id="whoN"></span><span class="s" id="whoS"></span></span>
+          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <button type="button" class="spot-btn" id="spotBtn" aria-keyshortcuts="/ Control+K">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Cerca un alimento e aggiungilo…</span><kbd>/</kbd>
+        </button>
+        <button type="button" class="ib" id="undoBtn" disabled aria-label="Niente da annullare" title="Niente da annullare" aria-keyshortcuts="Control+Z">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+        </button>
+        <button type="button" class="ib" id="shareBtn" aria-label="Copia e stampa" title="Copia e stampa" aria-haspopup="menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>
+        </button>
+        <button type="button" class="ib" id="profBtn" aria-label="Profilo, obiettivi e dati" title="Profilo, obiettivi e dati">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        </button>
+        <button type="button" class="ib" id="temaBtn" aria-label="Tema scuro" aria-pressed="false" title="Tema scuro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        </button>
+      </div>
+      <div class="days" id="days" role="tablist" aria-label="Giornate"></div>
+      <div class="mini" id="mini" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <main class="wrap grid no-print">
+    <div>
+      <p id="erroreTabella" class="err-box hidden" role="alert"></p>
+      <div class="meals" id="meals"></div>
+      <div class="week hidden" id="week"></div>
+    </div>
+    <aside class="sum" id="sum" aria-label="Bilancio della giornata" aria-live="polite"></aside>
+  </main>
+
+  <footer class="wrap piede no-print">
+    <p>Nulla di ciò che scrivi viene inviato online: le diete restano <strong>solo in questo browser</strong>, insieme alla versione classica. <a href="../">Apri la versione classica</a></p>
+  </footer>
+
+  <button type="button" class="fab no-print" id="fab" aria-label="Aggiungi un alimento">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+
+  <div id="layer" class="no-print"></div>
+  <div id="toast" class="toast hidden no-print" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastAct" class="hidden">Annulla</button></div>
+  <input type="file" id="fileImport" accept="application/json,.json" class="campo-file" aria-label="File di salvataggio da caricare" tabindex="-1">
+
+  <!-- Contenuto generato solo per la stampa -->
+  <div id="areaStampa" class="area-stampa"></div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "calcolo-rapido",
+  "private": true,
+  "type": "module",
+  "description": "File statici: questo package.json serve solo a far girare i test del motore (core/) con node --test.",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\""
+  }
+}
